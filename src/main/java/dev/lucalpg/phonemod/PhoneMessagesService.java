@@ -41,7 +41,7 @@ public final class PhoneMessagesService {
         PayloadTypeRegistry.playS2C().register(PhoneMessagePackets.Sync.ID, PhoneMessagePackets.Sync.CODEC);
 
         ServerLifecycleEvents.SERVER_STARTED.register(PhoneMessagesService::load);
-        ServerLifecycleEvents.SERVER_STOPPED.register(PhoneMessagesService::save);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> save(server));
 
         ServerPlayNetworking.registerGlobalReceiver(PhoneMessagePackets.Request.ID, (payload, context) -> {
             ServerPlayerEntity player = context.player();
@@ -169,8 +169,6 @@ public final class PhoneMessagesService {
             MESSAGES.clear();
         }
     }
-
-    private static void save(MinecraftServer server) { save(server); }
 
     private static boolean save(MinecraftServer server) {
         if (storageFile == null) storageFile = server.getSavePath(WorldSavePath.ROOT).resolve("phonemod-messages.dat");
