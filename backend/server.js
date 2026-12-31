@@ -112,7 +112,8 @@ function handle(ws, msg) {
    db.prepare("UPDATE users SET friend_token_hash=? WHERE uuid=?").run(tokenHash(token),uuid);
    send(ws,{type:"friends.token",token});
    break;
-  }\n  case "friends.list": {
+  }
+  case "friends.list": {
    const rows = db.prepare("SELECT CASE WHEN a=? THEN b ELSE a END AS other FROM friendships WHERE state='accepted' AND (a=? OR b=?)").all(uuid,uuid,uuid);
    send(ws,{type:"friends.list",friends:rows.map(r=>profile(r.other)).filter(Boolean)});
    send(ws,{type:"friends.requests",requests:statements.pendingRequests.all(uuid,uuid).map(r=>({uuid:r.requested_by,username:r.username}))});
