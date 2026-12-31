@@ -20,6 +20,7 @@ public final class PhoneModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         PhoneTimeSettings.load();
+        PhoneMessagesScreen.registerNetworking();
         openPhoneKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.phonemod.open_phone", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_P,
                 KeyBinding.Category.create(Identifier.of("phonemod", "phonecontrols"))));
