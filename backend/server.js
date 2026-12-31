@@ -106,7 +106,7 @@ function handle(ws, msg) {
  const uuid = ws.verifiedUuid;
  if (!uuid) return fail(ws,"NOT_AUTHENTICATED","Complete Mojang session verification first.");
  switch (msg.type) {
-  case "friends.list": {
+  case "friends.token.rotate": {\n   if (!allowed(uuid,"friend.token",60000,3)) return fail(ws,"RATE_LIMIT","Wait before rotating your friend token.");\n   const token=randomToken(32);\n   db.prepare("UPDATE users SET friend_token_hash=? WHERE uuid=?").run(tokenHash(token),uuid);\n   send(ws,{type:"friends.token",token});\n   break;\n  }\n  case "friends.list": {
    const rows = db.prepare("SELECT CASE WHEN a=? THEN b ELSE a END AS other FROM friendships WHERE state='accepted' AND (a=? OR b=?)").all(uuid,uuid,uuid);
    send(ws,{type:"friends.list",friends:rows.map(r=>profile(r.other)).filter(Boolean)});
    send(ws,{type:"friends.requests",requests:statements.pendingRequests.all(uuid,uuid).map(r=>({uuid:r.requested_by,username:r.username}))});
