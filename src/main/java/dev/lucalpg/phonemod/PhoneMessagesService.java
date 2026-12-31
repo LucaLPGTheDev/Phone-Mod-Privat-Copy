@@ -25,6 +25,7 @@ public final class PhoneMessagesService {
     private static final int MAX_MESSAGES = 5000;
     private static final List<StoredMessage> MESSAGES = new ArrayList<>();
     private static final Map<UUID, Long> LAST_SEND = new HashMap<>();
+    private static final Map<UUID, Long> LAST_TYPING = new HashMap<>();
     private static Path storageFile;
 
     private record StoredMessage(UUID sender, UUID recipient, String senderName,
@@ -56,9 +57,11 @@ public final class PhoneMessagesService {
     }
 
     private static void sendRoster(MinecraftServer server, ServerPlayerEntity viewer) {
+        ServerPlayNetworking.send(viewer, new PhoneMessagePackets.Sync(6, "", "", "", "", 0L, 0L));
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+            if (player.getUuid().equals(viewer.getUuid())) continue;
             ServerPlayNetworking.send(viewer, new PhoneMessagePackets.Sync(0,
-                    player.getUuidAsString(), "", player.getGameProfile().getName(), "", 0L, 0L));
+                    player.getUuidAsString(), "", player.getName().getString(), "", 0L, 0L));
         }
     }
 
@@ -81,7 +84,7 @@ public final class PhoneMessagesService {
         if (recipient == null || recipient.getUuid().equals(sender.getUuid())) return;
 
         StoredMessage message = new StoredMessage(sender.getUuid(), targetId,
-                sender.getGameProfile().getName(), text, now, 0L);
+                sender.getName().getString(), text, now, 0L);
         MESSAGES.add(message);
         while (MESSAGES.size() > MAX_MESSAGES) MESSAGES.remove(0);
         if (!save(server)) {
@@ -136,6 +139,10 @@ public final class PhoneMessagesService {
         UUID target;
         try { target = UUID.fromString(targetText); }
         catch (RuntimeException exception) { return; }
+        long now = System.currentTimeMillis();
+        long last = LAST_TYPING.getOrDefault(sender.getUuid(), 0L);
+        if (now - last < 650L) return;
+        LAST_TYPING.put(sender.getUuid(), now);
         ServerPlayerEntity recipient = server.getPlayerManager().getPlayer(target);
         if (recipient == null || recipient.getUuid().equals(sender.getUuid())) return;
         ServerPlayNetworking.send(recipient, new PhoneMessagePackets.Sync(4,
