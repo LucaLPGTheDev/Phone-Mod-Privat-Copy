@@ -93,7 +93,7 @@ public final class PhoneMessagesService {
         }
 
         PhoneMessagePackets.Sync packet = new PhoneMessagePackets.Sync(2,
-                sender.getUuidAsString(), targetId.toString(), sender.getGameProfile().getName(),
+                sender.getUuidAsString(), targetId.toString(), sender.getName().getString(),
                 text, now, 0L);
         ServerPlayNetworking.send(sender, packet);
         ServerPlayNetworking.send(recipient, packet);
@@ -146,7 +146,7 @@ public final class PhoneMessagesService {
         ServerPlayerEntity recipient = server.getPlayerManager().getPlayer(target);
         if (recipient == null || recipient.getUuid().equals(sender.getUuid())) return;
         ServerPlayNetworking.send(recipient, new PhoneMessagePackets.Sync(4,
-                sender.getUuidAsString(), target.toString(), sender.getGameProfile().getName(),
+                sender.getUuidAsString(), target.toString(), sender.getName().getString(),
                 "", System.currentTimeMillis(), 0L));
     }
 
