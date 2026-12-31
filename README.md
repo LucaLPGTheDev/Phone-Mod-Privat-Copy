@@ -2,21 +2,29 @@
 
 Fabric mod for Minecraft 1.21.11 (Java 21).
 
-## Phone display
+## Phone and player visuals
 
-- Dedicated **PhoneControls** keybind category; **Open Phone** defaults to P.
-- Animated HUD phone with chat-style bubbles and local phone clock.
-- No sent/read checkmarks; message timestamps are used instead.
-- Time zone and 12/24-hour settings: `/phone timezone Europe/Berlin`, `/phone timeformat 12h`.
+- Animated HUD phone; rebindable **Open Phone** key in **PhoneControls** (default P).
+- Phone clock supports IANA time zones and 12/24-hour display.
+- Reusable circular Minecraft skin portraits with UUID skin cache and online/offline dot.
+- Discord-style speaking ring support: bright green ring, soft glow, fade envelope, per-UUID state, RMS threshold and muted suppression.
 
-## Player avatars
+## Speaking integration API
 
-`PhoneAvatarRenderer.drawHeadCircle(DrawContext, UUID, centerX, centerY, diameter)` is the reusable player portrait renderer. It resolves online skins through the network player list, caches skin texture identifiers by UUID for offline display, draws the face and hat UV layers, uses pixel-aligned nearest-size sampling, clips pixels to a circular silhouette, adds a border, and shows green/grey online status. The phone chat header uses this same helper for the local player. The intended sizes for future views are 64px call, 36px chat header/list, and 24px incoming-call pill.
+Audio capture and decoded remote call audio should pass mono PCM buffers to:
+
+`PhoneSpeakingTracker.onAudioBuffer(playerUuid, samples, isMuted)`
+
+Call `PhoneSpeakingTracker.setMuted(uuid, true)` immediately when mute is enabled and set it false on unmute. Each client tick updates the fade envelope. Any call UI draws the shared avatar with:
+
+`PhoneAvatarRenderer.drawHeadCircle(ctx, uuid, centerX, centerY, diameter, PhoneSpeakingTracker.alpha(uuid))`
+
+The tracker uses RMS > 0.02 for two consecutive buffers, holds speaking for 250ms, fades in over 100ms and fades out over 200ms. Mute forces alpha to zero.
 
 ## Build
 
-Install JDK 21 and Gradle 8.14 or newer, then run `gradle build`. The mod jar is written to `build/libs/`.
+Use JDK 21 and Gradle 8.14 or newer; run `gradle build`. Output is in `build/libs/`.
 
 ## Scope
 
-The avatar renderer and local header integration are added here. Full friends/chat/call screens and server-relayed presence/typing are still to be implemented. Avatars for offline friends can only be cached after their skin has been observed while online.
+The audio-to-tracker API and reusable ring rendering are implemented. The repository does not yet contain a live call audio capture/CallAudioFrame transport pipeline or completed call UI screens, so those components must call the provided API before rings can reflect real participants.
