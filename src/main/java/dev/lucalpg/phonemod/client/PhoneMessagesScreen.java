@@ -48,7 +48,9 @@ public final class PhoneMessagesScreen extends Screen {
             try {
                 int kind = payload.kind();
                 UUID playerId = payload.playerUuid().isBlank() ? null : UUID.fromString(payload.playerUuid());
-                if (kind == 0 && playerId != null) {
+                if (kind == 6) {
+                    PLAYERS.clear();
+                } else if (kind == 0 && playerId != null) {
                     PLAYERS.put(playerId, payload.playerName());
                 } else if (kind == 1 && playerId != null) {
                     CONVERSATIONS.put(playerId, new ArrayList<>());
