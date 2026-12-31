@@ -55,7 +55,7 @@ public final class PhoneCalls {
                 RING_SOUND_ID,
                 SoundCategory.MASTER,
                 1.0F,
-                1.0F,
+                1.13F,
                 Random.create(),
                 true,
                 0,
