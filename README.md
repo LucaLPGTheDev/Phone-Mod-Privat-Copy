@@ -2,32 +2,21 @@
 
 Fabric mod for Minecraft 1.21.11 (Java 21).
 
-## Phone display and chat design
+## Phone display
 
-- Dedicated Controls category **PhoneControls** and rebindable **Open Phone** key (P).
-- Animated phone HUD, rendered as a visual overlay rather than an inventory item.
-- Chat-style message bubbles with timestamps and no sent/read checkmarks.
-- Configurable phone clock time zone and 12-hour AM/PM or 24-hour display.
-- Animated three-dot typing indicator. The client typing-state API is ready for server-relayed typing packets.
+- Dedicated **PhoneControls** keybind category; **Open Phone** defaults to P.
+- Animated HUD phone with chat-style bubbles and local phone clock.
+- No sent/read checkmarks; message timestamps are used instead.
+- Time zone and 12/24-hour settings: `/phone timezone Europe/Berlin`, `/phone timeformat 12h`.
 
-## Time settings
+## Player avatars
 
-Use these client commands:
-
-- `/phone timezone Europe/Berlin`
-- `/phone timezone America/Toronto`
-- `/phone timezone America/Vancouver`
-- `/phone timezone America/New_York`
-- `/phone timezone America/Los_Angeles`
-- `/phone timeformat 12h` (example: 12:00 AM)
-- `/phone timeformat 24h` (example: 00:00)
-
-Any valid Java/IANA time-zone ID can be used. The initial setting follows the computer's local time zone.
+`PhoneAvatarRenderer.drawHeadCircle(DrawContext, UUID, centerX, centerY, diameter)` is the reusable player portrait renderer. It resolves online skins through the network player list, caches skin texture identifiers by UUID for offline display, draws the face and hat UV layers, uses pixel-aligned nearest-size sampling, clips pixels to a circular silhouette, adds a border, and shows green/grey online status. The phone chat header uses this same helper for the local player. The intended sizes for future views are 64px call, 36px chat header/list, and 24px incoming-call pill.
 
 ## Build
 
 Install JDK 21 and Gradle 8.14 or newer, then run `gradle build`. The mod jar is written to `build/libs/`.
 
-## Scope note
+## Scope
 
-This commit adds the phone chat visual and time/typing presentation. Live multiplayer message transport, persistent friend accounts, typing packet synchronization, third-person rendering and voice/video calls still need their networking and service implementations; the typing indicator is not yet driven by remote players until that packet layer is added.
+The avatar renderer and local header integration are added here. Full friends/chat/call screens and server-relayed presence/typing are still to be implemented. Avatars for offline friends can only be cached after their skin has been observed while online.

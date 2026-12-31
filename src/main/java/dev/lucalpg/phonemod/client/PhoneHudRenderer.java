@@ -21,14 +21,13 @@ public final class PhoneHudRenderer {
         context.fill(x + 62, y + 5, x + 112, y + 8, 0xFF252832);
         context.drawTextWithShadow(client.textRenderer, Text.literal(PhoneTimeSettings.now()),
                 x + 12, y + 16, 0xFF20232A);
-        context.drawTextWithShadow(client.textRenderer, Text.literal("Phone"),
-                x + 12, y + 39, 0xFF161A22);
+
+        // Chat header: the same UUID-based avatar helper used by every other view.
+        PhoneAvatarRenderer.drawHeadCircle(context, client.player.getUuid(), x + 27, y + 52, 36);
         context.drawTextWithShadow(client.textRenderer,
-                Text.literal(client.player.getName().getString()),
-                x + 12, y + 57, 0xFF505866);
+                Text.literal(client.player.getName().getString()), x + 52, y + 46, 0xFF161A22);
         context.fill(x + 8, y + 76, x + pw - 8, y + ph - 30, 0xFFFFFFFF);
 
-        // Message bubbles use local time only; there are deliberately no sent/read checkmarks.
         bubble(context, client, x + 16, y + 94, 58, "hey", false);
         bubble(context, client, x + 54, y + 128, 104, "what's up?", true);
         bubble(context, client, x + 16, y + 162, 80, "playing MC", false);
@@ -41,8 +40,7 @@ public final class PhoneHudRenderer {
             drawTypingDots(context, x + 30, y + 215);
         }
 
-        context.drawTextWithShadow(client.textRenderer,
-                Text.literal(PhoneTimeSettings.now()),
+        context.drawTextWithShadow(client.textRenderer, Text.literal(PhoneTimeSettings.now()),
                 x + pw - 48, y + ph - 22, 0xFF8A909B);
         context.fill(x + 52, y + ph - 9, x + 122, y + ph - 6, 0xFF17191E);
     }
@@ -56,7 +54,6 @@ public final class PhoneHudRenderer {
     }
 
     private static void drawTypingDots(DrawContext context, int x, int y) {
-        // Three circles pulse in sequence to mimic a live chat typing indicator.
         long phase = System.currentTimeMillis() / 170L;
         for (int i = 0; i < 3; i++) {
             double pulse = (Math.sin((phase + i) * 0.8) + 1.0) / 2.0;
