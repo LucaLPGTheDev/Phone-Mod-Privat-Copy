@@ -17,7 +17,11 @@ public final class PhoneHudRenderer {
         int y = screenHeight - phoneHeight - margin;
         if (mouseX < x || mouseX > x + phoneWidth || mouseY < y || mouseY > y + phoneHeight) return;
         if (!settingsOpen) {
-            if (mouseY >= y + 109 && mouseY <= y + 143) settingsOpen = true;
+            if (mouseY >= y + 48 && mouseY <= y + 75) {
+                MinecraftClient.getInstance().setScreen(new PhoneMessagesScreen());
+            } else if (mouseY >= y + 109 && mouseY <= y + 143) {
+                settingsOpen = true;
+            }
             return;
         }
         if (mouseY >= y + 30 && mouseY <= y + 65) {
