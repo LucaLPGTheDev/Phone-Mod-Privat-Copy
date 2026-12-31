@@ -19,8 +19,12 @@ public final class PhoneHudRenderer {
         if (!settingsOpen) {
             if (mouseY >= y + 48 && mouseY <= y + 75) {
                 MinecraftClient.getInstance().setScreen(new PhoneMessagesScreen());
+            } else if (mouseY >= y + 82 && mouseY <= y + 109) {
+                MinecraftClient.getInstance().setScreen(new ComingSoonScreen("Friends"));
             } else if (mouseY >= y + 109 && mouseY <= y + 143) {
                 settingsOpen = true;
+            } else if (mouseY >= y + 150 && mouseY <= y + 177) {
+                MinecraftClient.getInstance().setScreen(new PhoneGalleryScreen());
             }
             return;
         }
@@ -59,6 +63,7 @@ public final class PhoneHudRenderer {
             drawApp(context, client, x + 12, y + 48, "Messages", 0xFF2768C9);
             drawApp(context, client, x + 12, y + 82, "Friends", 0xFF259B63);
             drawApp(context, client, x + 12, y + 116, "Settings", 0xFF555B6B);
+            drawApp(context, client, x + 12, y + 150, "Gallery", 0xFF9A5ACB);
             PhoneNotifications.renderPhoneNotice(context, client, x, y);
             context.drawCenteredTextWithShadow(client.textRenderer,
                     Text.literal(client.player.getName().getString()),
