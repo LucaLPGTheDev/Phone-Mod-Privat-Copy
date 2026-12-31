@@ -1,7 +1,12 @@
 {
-  "phonemod:discord_call": {
+  "discord_call": {
     "sounds": [
-      "phonemod:discord-call-sound"
+      {
+        "name": "phonemod:discord-call-sound",
+        "volume": 1,
+        "pitch": 1,
+        "stream": false
+      }
     ]
   }
 }
