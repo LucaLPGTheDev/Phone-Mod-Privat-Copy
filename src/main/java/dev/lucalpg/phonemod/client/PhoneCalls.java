@@ -41,12 +41,14 @@ public final class PhoneCalls {
     }
 
     public static void handleClick(int mouseX, int mouseY, int screenWidth) {
-        if (!incoming) return;
+        if (!incoming && !inCall) return;
         int width = Math.min(320, screenWidth - 24);
         int x = (screenWidth - width) / 2;
         int y = 12;
         if (mouseY < y + 88 || mouseY > y + 118) return;
-        if (mouseX >= x + 12 && mouseX <= x + width / 2 - 6) {
+        if (inCall) {
+            if (mouseX >= x + 70 && mouseX <= x + width - 70) endCall();
+        } else if (mouseX >= x + 12 && mouseX <= x + width / 2 - 6) {
             accept();
         } else if (mouseX >= x + width / 2 + 6 && mouseX <= x + width - 12) {
             decline();
