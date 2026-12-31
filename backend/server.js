@@ -106,7 +106,13 @@ function handle(ws, msg) {
  const uuid = ws.verifiedUuid;
  if (!uuid) return fail(ws,"NOT_AUTHENTICATED","Complete Mojang session verification first.");
  switch (msg.type) {
-  case "friends.token.rotate": {\n   if (!allowed(uuid,"friend.token",60000,3)) return fail(ws,"RATE_LIMIT","Wait before rotating your friend token.");\n   const token=randomToken(32);\n   db.prepare("UPDATE users SET friend_token_hash=? WHERE uuid=?").run(tokenHash(token),uuid);\n   send(ws,{type:"friends.token",token});\n   break;\n  }\n  case "friends.list": {
+  case "friends.token.rotate": {
+   if (!allowed(uuid,"friend.token",60000,3)) return fail(ws,"RATE_LIMIT","Wait before rotating your friend token.");
+   const token=randomToken(32);
+   db.prepare("UPDATE users SET friend_token_hash=? WHERE uuid=?").run(tokenHash(token),uuid);
+   send(ws,{type:"friends.token",token});
+   break;
+  }\n  case "friends.list": {
    const rows = db.prepare("SELECT CASE WHEN a=? THEN b ELSE a END AS other FROM friendships WHERE state='accepted' AND (a=? OR b=?)").all(uuid,uuid,uuid);
    send(ws,{type:"friends.list",friends:rows.map(r=>profile(r.other)).filter(Boolean)});
    send(ws,{type:"friends.requests",requests:statements.pendingRequests.all(uuid,uuid).map(r=>({uuid:r.requested_by,username:r.username}))});
@@ -119,6 +125,7 @@ function handle(ws, msg) {
    const target = statements.token.get(tokenHash(token))?.uuid;
    if (!target || target === uuid) return fail(ws,"BAD_TOKEN","Friend token not found.");
    if (statements.blocked.get(uuid,target,target,uuid)) return fail(ws,"BLOCKED","Friend request unavailable.");
+   if (friends(uuid,target)) return fail(ws,"ALREADY_FRIENDS","You are already friends.");
    const [a,b] = pair(uuid,target);
    statements.requestFriend.run(a,b,uuid,now());
    push(target,{type:"friends.incoming",uuid,username:statements.user.get(uuid).username});
