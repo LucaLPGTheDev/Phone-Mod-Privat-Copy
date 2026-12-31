@@ -1,0 +1,7 @@
+{
+  "phonemod:discord_call": {
+    "sounds": [
+      "phonemod:discord-call-sound"
+    ]
+  }
+}
