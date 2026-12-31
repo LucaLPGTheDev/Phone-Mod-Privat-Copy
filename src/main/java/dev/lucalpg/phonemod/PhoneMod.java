@@ -10,6 +10,7 @@ public final class PhoneMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PhoneMessagesService.initialize();
         LOGGER.info("PhoneMod initialized.");
     }
 }
