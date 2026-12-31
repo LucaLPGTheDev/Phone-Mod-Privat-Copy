@@ -1,0 +1,25 @@
+[Unit]
+Description=PhoneMod shared backend
+After=network.target
+
+[Service]
+Type=simple
+User=phonemod
+Group=phonemod
+WorkingDirectory=/opt/phonemod/backend
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8443
+Environment=DATABASE_PATH=/var/lib/phonemod/phonemod.sqlite
+ExecStart=/usr/bin/node /opt/phonemod/backend/server.js
+Restart=always
+RestartSec=3
+StateDirectory=phonemod
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/phonemod
+
+[Install]
+WantedBy=multi-user.target
