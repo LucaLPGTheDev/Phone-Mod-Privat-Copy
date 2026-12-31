@@ -55,10 +55,12 @@ public final class PhoneHudRenderer {
             drawApp(context, client, x + 12, y + 48, "Messages", 0xFF2768C9);
             drawApp(context, client, x + 12, y + 82, "Friends", 0xFF259B63);
             drawApp(context, client, x + 12, y + 116, "Settings", 0xFF555B6B);
+            PhoneNotifications.renderPhoneNotice(context, client, x, y);
             context.drawCenteredTextWithShadow(client.textRenderer,
                     Text.literal(client.player.getName().getString()),
-                    x + phoneWidth / 2, y + phoneHeight - 23, 0xFFB8C2D8);
+                    x + phoneWidth / 2, y + phoneHeight - 13, 0xFFB8C2D8);
         }
+        PhoneNotifications.renderBanner(context, client);
     }
 
     private static void drawSettings(DrawContext context, MinecraftClient client, int x, int y) {
@@ -70,14 +72,11 @@ public final class PhoneHudRenderer {
         context.drawCenteredTextWithShadow(client.textRenderer,
                 Text.literal(PhoneTimeSettings.getCountries().get(PhoneTimeSettings.getCountryIndex()).name()),
                 x + 56, y + 66, 0xFFFFFFFF);
-
         context.drawTextWithShadow(client.textRenderer, Text.literal("Time zone  >"),
                 x + 10, y + 84, 0xFF9BAAC5);
         context.fill(x + 8, y + 96, x + 104, y + 114, 0xFF303747);
         context.drawCenteredTextWithShadow(client.textRenderer,
-                Text.literal(PhoneTimeSettings.getZoneLabel()),
-                x + 56, y + 102, 0xFFFFFFFF);
-
+                Text.literal(PhoneTimeSettings.getZoneLabel()), x + 56, y + 102, 0xFFFFFFFF);
         context.fill(x + 8, y + 124, x + 104, y + 145, 0xFF303747);
         context.drawCenteredTextWithShadow(client.textRenderer,
                 Text.literal(PhoneTimeSettings.is24Hour() ? "24-hour time  ✓" : "12-hour time  ✓"),

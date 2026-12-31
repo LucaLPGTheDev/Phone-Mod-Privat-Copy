@@ -22,7 +22,6 @@ public final class PhoneModClient implements ClientModInitializer {
         openPhoneKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.phonemod.open_phone", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_P,
                 "key.category.phonemod.phonecontrols"));
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openPhoneKey.wasPressed()) {
                 phoneOpen = !phoneOpen;
@@ -34,11 +33,12 @@ public final class PhoneModClient implements ClientModInitializer {
             handleMouseClick(client);
             PhoneSpeakingTracker.tick();
         });
-
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
-            if (client.player != null && animation > 0.001F)
-                PhoneHudRenderer.render(drawContext, client, animation);
+            if (client.player != null) {
+                if (animation > 0.001F) PhoneHudRenderer.render(drawContext, client, animation);
+                else PhoneNotifications.renderBanner(drawContext, client);
+            }
         });
         PhoneMod.LOGGER.info("PhoneMod client controls registered.");
     }
