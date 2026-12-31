@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "phonemod",
+  "version": "${version}",
+  "name": "PhoneMod",
+  "description": "A visual in-game phone with a dedicated PhoneControls keybind category.",
+  "authors": ["LucaLPGTheDev"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.lucalpg.phonemod.PhoneMod"],
+    "client": ["dev.lucalpg.phonemod.client.PhoneModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
