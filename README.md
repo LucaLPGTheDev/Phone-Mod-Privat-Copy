@@ -1,25 +1,33 @@
 # PhoneMod
 
-PhoneMod is a Fabric client + server mod for Minecraft 1.21.11 (Java 21).
+Fabric mod for Minecraft 1.21.11 (Java 21).
 
-## Current implementation
+## Phone display and chat design
 
-- A dedicated Controls category named **PhoneControls**.
-- A rebindable **Open Phone** keybind, default **P**.
-- A client-side animated phone HUD visual.
-- The phone is not an item and does not modify inventory or hand slots.
-- The HUD overlay does not open a blocking Minecraft screen, so normal movement and combat input remain available.
+- Dedicated Controls category **PhoneControls** and rebindable **Open Phone** key (P).
+- Animated phone HUD, rendered as a visual overlay rather than an inventory item.
+- Chat-style message bubbles with timestamps and no sent/read checkmarks.
+- Configurable phone clock time zone and 12-hour AM/PM or 24-hour display.
+- Animated three-dot typing indicator. The client typing-state API is ready for server-relayed typing packets.
+
+## Time settings
+
+Use these client commands:
+
+- `/phone timezone Europe/Berlin`
+- `/phone timezone America/Toronto`
+- `/phone timezone America/Vancouver`
+- `/phone timezone America/New_York`
+- `/phone timezone America/Los_Angeles`
+- `/phone timeformat 12h` (example: 12:00 AM)
+- `/phone timeformat 24h` (example: 00:00)
+
+Any valid Java/IANA time-zone ID can be used. The initial setting follows the computer's local time zone.
 
 ## Build
 
-Install JDK 21 and Gradle 8.14 or newer, then run:
+Install JDK 21 and Gradle 8.14 or newer, then run `gradle build`. The mod jar is written to `build/libs/`.
 
-```sh
-gradle build
-```
+## Scope note
 
-The remapped mod jar is created in `build/libs/`.
-
-## Planned implementation stages
-
-The current commit is the foundation, not the complete feature set from the design brief. Persistent server-side identities/friends, chat delivery and receipts, third-person phone rendering, and voice/video calls are not implemented yet. They will be added in separate tested stages rather than represented as working when they are not.
+This commit adds the phone chat visual and time/typing presentation. Live multiplayer message transport, persistent friend accounts, typing packet synchronization, third-person rendering and voice/video calls still need their networking and service implementations; the typing indicator is not yet driven by remote players until that packet layer is added.
