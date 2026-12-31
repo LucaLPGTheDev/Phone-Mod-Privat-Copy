@@ -33,19 +33,21 @@ public final class PhoneModClient implements ClientModInitializer {
             if (Math.abs(target - animation) < 0.001F) animation = target;
             handleMouseClick(client);
             PhoneSpeakingTracker.tick();
+            PhoneCalls.tick();
         });
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.player != null) {
                 if (animation > 0.001F) PhoneHudRenderer.render(drawContext, client, animation);
                 else PhoneNotifications.renderBanner(drawContext, client);
+                PhoneCalls.render(drawContext, client);
             }
         });
         PhoneMod.LOGGER.info("PhoneMod client controls registered.");
     }
 
     private static void handleMouseClick(MinecraftClient client) {
-        if (!phoneOpen || client.getWindow() == null) return;
+        if (client.getWindow() == null) return;
         long handle = client.getWindow().getHandle();
         boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
         if (down && !wasMouseDown) {
@@ -53,7 +55,8 @@ public final class PhoneModClient implements ClientModInitializer {
             double scaleY = (double) client.getWindow().getScaledHeight() / client.getWindow().getHeight();
             int x = (int) (client.mouse.getX() * scaleX);
             int y = (int) (client.mouse.getY() * scaleY);
-            PhoneHudRenderer.handleClick(x, y, client.getWindow().getScaledWidth(),
+            PhoneCalls.handleClick(x, y, client.getWindow().getScaledWidth());
+            if (phoneOpen) PhoneHudRenderer.handleClick(x, y, client.getWindow().getScaledWidth(),
                     client.getWindow().getScaledHeight());
         }
         wasMouseDown = down;
