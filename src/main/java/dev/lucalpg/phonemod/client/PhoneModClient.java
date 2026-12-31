@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public final class PhoneModClient implements ClientModInitializer {
@@ -21,7 +22,7 @@ public final class PhoneModClient implements ClientModInitializer {
         PhoneTimeSettings.load();
         openPhoneKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.phonemod.open_phone", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_P,
-                "key.category.phonemod.phonecontrols"));
+                KeyBinding.Category.create(Identifier.of("phonemod", "phonecontrols"))));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openPhoneKey.wasPressed()) {
                 phoneOpen = !phoneOpen;
